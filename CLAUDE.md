@@ -38,9 +38,11 @@ the site's favicon scaled to 256x256, the size other store add-ons use.
 
 ## Environment
 
-- Both game clients' `Lua\sl-skills` folders are **Windows junctions** to this repo's package folder,
-  `C:\dev\sotalore\slskills\sl-skills`. Edit here, never through the game's path. Remove a junction with
-  `cmd /c rmdir <path>`, which removes only the link.
+- The game's `Lua/sl-skills` folder (`~/.config/Catnip Games/Shroud of the Avatar/Lua/sl-skills`) is a **symlink**
+  to this repo's package folder, `~/code/sotalore/slskills/sl-skills`. Edit here, never through the game's path.
+  Remove the link with `rm <path>` (no trailing slash, no `-r`), which leaves the checkout alone. The QA client
+  (`Shroud of the Avatar(DEV)`) has no link.
+- A newly linked add-on starts disabled: switch it on in the game's add-on manager.
 - `/slskills` opens the skills window; `/slskills file` writes `sotalore-skills.json` to the client's `Lua/`
   folder (not mentioned to players; the window has no button for it since 0.2.0). `sl-skills` keeps no saved data,
   and owns one window.
